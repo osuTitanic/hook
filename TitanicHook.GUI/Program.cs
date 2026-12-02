@@ -131,13 +131,15 @@ namespace TitanicHook.GUI
                     return !string.Equals(name, launcherName, StringComparison.OrdinalIgnoreCase) &&
                            !string.Equals(name, Constants.LogFileName, StringComparison.OrdinalIgnoreCase);
                 });
+                bool hasOtherFolders = Directory.GetDirectories(directory).Length > 0;
+                bool hasOtherEntries = hasOtherFolders || hasOtherFiles;
 
-                if (!hasOtherFiles)
+                if (!hasOtherEntries)
                     return true;
 
                 MessageBox.Show(
-                    "This folder already contains other files. Installing osu! here may replace existing files.\n\n" +
-                    "Create an empty folder for Titanic!, move the launcher into it, then open it again.",
+                    "This folder already contains other files or folders. Titanic! installs osu! alongside the launcher and may replace existing files.\n\n" +
+                    "It is recommended to create an empty folder for Titanic!, move the launcher into it, then open it again.",
                     "Titanic!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
                 // create a config file to prevent this warning from showing again
