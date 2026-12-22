@@ -14,7 +14,8 @@ public static class OsuFileUtils
         "osu!test.exe",
         "osu!public.exe",
         "osu!shine1.exe",
-        "osu!cuttingedge.exe"
+        "osu!cuttingedge.exe",
+        "osu!client.dll"
     };
 
     /// <summary>
