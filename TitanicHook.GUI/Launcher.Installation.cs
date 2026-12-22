@@ -117,6 +117,8 @@ namespace TitanicHook.GUI
             if (installedOsuPath == null)
                 return;
 
+            installedOsuPath = OsuFileUtils.RenameOsuExecutable(AppDomain.CurrentDomain.BaseDirectory, installedOsuPath);
+
             UpdateTabState(enabled: true); // show changelog & extra tabs
             tabControl.SelectedTab = tabChangelog; // switch to changelog tab
             buttonStart.Enabled = true;

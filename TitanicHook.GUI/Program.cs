@@ -53,6 +53,9 @@ namespace TitanicHook.GUI
                 try
                 {
                     string? defaultPath = OsuFileUtils.FindOsuExecutable(directory);
+                    if (defaultPath != null) 
+                        defaultPath = OsuFileUtils.RenameOsuExecutable(directory, defaultPath);
+
                     string? osuPath = args.Length > 1 ? args[1] : defaultPath;
                     OsuLoader.Start(osuPath!);
                 }
