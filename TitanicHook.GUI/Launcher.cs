@@ -15,6 +15,7 @@ namespace TitanicHook.GUI
         public Launcher()
         {
             InitializeComponent();
+            InitializeSettings();
 
             showAtStartup.Checked = !OsuLoader.Config.DisableLauncher;
 
