@@ -31,6 +31,7 @@ namespace TitanicHook.GUI
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Launcher));
             this.changelogBrowser = new System.Windows.Forms.WebBrowser();
             this.updateProgress = new System.Windows.Forms.ProgressBar();
@@ -72,6 +73,7 @@ namespace TitanicHook.GUI
             this.settingsLoggingGroup = new System.Windows.Forms.GroupBox();
             this.enableConsoleCheck = new System.Windows.Forms.CheckBox();
             this.logToFileCheck = new System.Windows.Forms.CheckBox();
+            this.settingsToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.panel1.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
@@ -615,6 +617,12 @@ namespace TitanicHook.GUI
             this.logToFileCheck.UseVisualStyleBackColor = true;
             this.logToFileCheck.CheckedChanged += new System.EventHandler(this.OnSettingChanged);
             // 
+            // settingsToolTip
+            // 
+            this.settingsToolTip.AutoPopDelay = 10000;
+            this.settingsToolTip.InitialDelay = 400;
+            this.settingsToolTip.ReshowDelay = 100;
+            // 
             // Launcher
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -689,6 +697,7 @@ namespace TitanicHook.GUI
         private System.Windows.Forms.GroupBox settingsLoggingGroup;
         private System.Windows.Forms.CheckBox enableConsoleCheck;
         private System.Windows.Forms.CheckBox logToFileCheck;
+        private System.Windows.Forms.ToolTip settingsToolTip;
         private System.Windows.Forms.SplitContainer releaseSplit;
         private System.Windows.Forms.TreeView releases;
         private System.Windows.Forms.Panel details;

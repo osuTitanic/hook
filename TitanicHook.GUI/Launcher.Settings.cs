@@ -7,6 +7,14 @@ namespace TitanicHook.GUI
     {
         private void InitializeSettings()
         {
+            // for some god damn reason, i can't add these tooltips in the designer directly so i'll just hardcode them ¯\_(ツ)_/¯
+            settingsToolTip.SetToolTip(serverNameLabel, "Domain of the server to connect to (e.g. titanic.sh)");
+            settingsToolTip.SetToolTip(serverNameInput, "Domain of the server to connect to (e.g. titanic.sh)");
+            settingsToolTip.SetToolTip(disableUpdatesCheck, "Prevents the launcher from automatically installing updates");
+            settingsToolTip.SetToolTip(disableRenamingCheck, "Disables automatically renaming osu!.exe to osu!client.dll");
+            settingsToolTip.SetToolTip(enableConsoleCheck, "Opens a console window to display debug logs (takes effect on next launch)");
+            settingsToolTip.SetToolTip(logToFileCheck, "Writes debug logs to a Titanic!.log file (takes effect on next launch)");
+
             serverNameInput.Text = OsuLoader.Config.ServerName;
             disableUpdatesCheck.Checked = OsuLoader.Config.DisableUpdates;
             disableRenamingCheck.Checked = OsuLoader.Config.DisableExecutableRenaming;
