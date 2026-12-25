@@ -182,7 +182,7 @@ namespace TitanicHook.GUI
             if (installedOsuPath != null)
                 return;
 
-            if (e.TabPage != tabSelect)
+            if (e.TabPage != tabSelect && e.TabPage != tabSettings)
                 // user has not installed a version of osu! yet
                 // so we cannot show them the changelog or extra tabs
                 e.Cancel = true;
