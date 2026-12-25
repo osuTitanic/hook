@@ -117,6 +117,9 @@ namespace TitanicHook.GUI
             if (installedOsuPath == null)
                 return;
 
+            if (!OsuLoader.Config.DisableExecutableRenaming)
+                installedOsuPath = OsuFileUtils.RenameOsuExecutable(AppDomain.CurrentDomain.BaseDirectory, installedOsuPath);
+
             UpdateTabState(enabled: true); // show changelog & extra tabs
             tabControl.SelectedTab = tabChangelog; // switch to changelog tab
             buttonStart.Enabled = true;
@@ -179,7 +182,7 @@ namespace TitanicHook.GUI
             if (installedOsuPath != null)
                 return;
 
-            if (e.TabPage != tabSelect)
+            if (e.TabPage != tabSelect && e.TabPage != tabSettings)
                 // user has not installed a version of osu! yet
                 // so we cannot show them the changelog or extra tabs
                 e.Cancel = true;

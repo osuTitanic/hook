@@ -115,6 +115,11 @@ public class Configuration
     /// </summary>
     public bool FirstRun { get; set; } = false;
 
+    /// <summary>
+    /// Disables the automatic renaming of the osu! executable to osu!client.dll
+    /// </summary>
+    public bool DisableExecutableRenaming { get; set; } = false;
+
     public string Filename;
 
     /// <summary>
@@ -210,6 +215,9 @@ public class Configuration
                 case "ReleaseVersion":
                     ReleaseVersion = int.Parse(splitLine[1]);
                     break;
+                case "DisableExecutableRenaming":
+                    DisableExecutableRenaming = bool.Parse(splitLine[1]);
+                    break;
             }
         }
     }
@@ -242,6 +250,7 @@ public class Configuration
         sw.WriteLine($"DisableUpdates={DisableUpdates}");
         sw.WriteLine($"DisableLauncher={DisableLauncher}");
         sw.WriteLine($"ReleaseVersion={ReleaseVersion}");
+        sw.WriteLine($"DisableExecutableRenaming={DisableExecutableRenaming}");
     }
 
     /// <summary>
