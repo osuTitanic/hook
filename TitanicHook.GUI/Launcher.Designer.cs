@@ -31,6 +31,7 @@ namespace TitanicHook.GUI
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Launcher));
             this.changelogBrowser = new System.Windows.Forms.WebBrowser();
             this.updateProgress = new System.Windows.Forms.ProgressBar();
@@ -62,6 +63,17 @@ namespace TitanicHook.GUI
             this.extraCheckboxes = new System.Windows.Forms.CheckedListBox();
             this.extrasDescription = new System.Windows.Forms.TextBox();
             this.installExtrasButton = new System.Windows.Forms.Button();
+            this.tabSettings = new System.Windows.Forms.TabPage();
+            this.settingsPanel = new System.Windows.Forms.Panel();
+            this.settingsGeneralGroup = new System.Windows.Forms.GroupBox();
+            this.serverNameLabel = new System.Windows.Forms.Label();
+            this.serverNameInput = new System.Windows.Forms.TextBox();
+            this.disableUpdatesCheck = new System.Windows.Forms.CheckBox();
+            this.disableRenamingCheck = new System.Windows.Forms.CheckBox();
+            this.settingsLoggingGroup = new System.Windows.Forms.GroupBox();
+            this.enableConsoleCheck = new System.Windows.Forms.CheckBox();
+            this.logToFileCheck = new System.Windows.Forms.CheckBox();
+            this.settingsToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.panel1.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
@@ -79,6 +91,10 @@ namespace TitanicHook.GUI
             this.releaseHeader.SuspendLayout();
             this.tabChangelog.SuspendLayout();
             this.tabExtra.SuspendLayout();
+            this.tabSettings.SuspendLayout();
+            this.settingsPanel.SuspendLayout();
+            this.settingsGeneralGroup.SuspendLayout();
+            this.settingsLoggingGroup.SuspendLayout();
             this.SuspendLayout();
             // 
             // changelogBrowser
@@ -217,6 +233,7 @@ namespace TitanicHook.GUI
             this.tabControl.Controls.Add(this.tabSelect);
             this.tabControl.Controls.Add(this.tabChangelog);
             this.tabControl.Controls.Add(this.tabExtra);
+            this.tabControl.Controls.Add(this.tabSettings);
             this.tabControl.Dock = System.Windows.Forms.DockStyle.Top;
             this.tabControl.Location = new System.Drawing.Point(0, 0);
             this.tabControl.Margin = new System.Windows.Forms.Padding(4);
@@ -475,6 +492,137 @@ namespace TitanicHook.GUI
             this.installExtrasButton.UseVisualStyleBackColor = true;
             this.installExtrasButton.Click += new System.EventHandler(this.OnInstallExtrasClick);
             // 
+            // tabSettings
+            // 
+            this.tabSettings.BackColor = System.Drawing.SystemColors.Control;
+            this.tabSettings.Controls.Add(this.settingsPanel);
+            this.tabSettings.Location = new System.Drawing.Point(4, 25);
+            this.tabSettings.Margin = new System.Windows.Forms.Padding(4);
+            this.tabSettings.Name = "tabSettings";
+            this.tabSettings.Padding = new System.Windows.Forms.Padding(4);
+            this.tabSettings.Size = new System.Drawing.Size(791, 493);
+            this.tabSettings.TabIndex = 3;
+            this.tabSettings.Text = "Settings";
+            // 
+            // settingsPanel
+            // 
+            this.settingsPanel.AutoScroll = true;
+            this.settingsPanel.Controls.Add(this.settingsGeneralGroup);
+            this.settingsPanel.Controls.Add(this.settingsLoggingGroup);
+            this.settingsPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.settingsPanel.Location = new System.Drawing.Point(4, 4);
+            this.settingsPanel.Margin = new System.Windows.Forms.Padding(4);
+            this.settingsPanel.Name = "settingsPanel";
+            this.settingsPanel.Padding = new System.Windows.Forms.Padding(8);
+            this.settingsPanel.Size = new System.Drawing.Size(783, 485);
+            this.settingsPanel.TabIndex = 0;
+            // 
+            // settingsGeneralGroup
+            // 
+            this.settingsGeneralGroup.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.settingsGeneralGroup.Controls.Add(this.serverNameLabel);
+            this.settingsGeneralGroup.Controls.Add(this.serverNameInput);
+            this.settingsGeneralGroup.Controls.Add(this.disableUpdatesCheck);
+            this.settingsGeneralGroup.Controls.Add(this.disableRenamingCheck);
+            this.settingsGeneralGroup.Location = new System.Drawing.Point(8, 8);
+            this.settingsGeneralGroup.Margin = new System.Windows.Forms.Padding(4);
+            this.settingsGeneralGroup.Name = "settingsGeneralGroup";
+            this.settingsGeneralGroup.Padding = new System.Windows.Forms.Padding(4);
+            this.settingsGeneralGroup.Size = new System.Drawing.Size(767, 128);
+            this.settingsGeneralGroup.TabIndex = 0;
+            this.settingsGeneralGroup.TabStop = false;
+            this.settingsGeneralGroup.Text = "General";
+            // 
+            // serverNameLabel
+            // 
+            this.serverNameLabel.AutoSize = true;
+            this.serverNameLabel.Location = new System.Drawing.Point(14, 28);
+            this.serverNameLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.serverNameLabel.Name = "serverNameLabel";
+            this.serverNameLabel.Size = new System.Drawing.Size(98, 16);
+            this.serverNameLabel.TabIndex = 0;
+            this.serverNameLabel.Text = "Server domain:";
+            // 
+            // serverNameInput
+            // 
+            this.serverNameInput.Location = new System.Drawing.Point(130, 25);
+            this.serverNameInput.Margin = new System.Windows.Forms.Padding(4);
+            this.serverNameInput.Name = "serverNameInput";
+            this.serverNameInput.Size = new System.Drawing.Size(240, 22);
+            this.serverNameInput.TabIndex = 1;
+            this.serverNameInput.TextChanged += new System.EventHandler(this.OnSettingChanged);
+            this.serverNameInput.Leave += new System.EventHandler(this.OnServerNameLeave);
+            // 
+            // disableUpdatesCheck
+            // 
+            this.disableUpdatesCheck.AutoSize = true;
+            this.disableUpdatesCheck.Location = new System.Drawing.Point(14, 60);
+            this.disableUpdatesCheck.Margin = new System.Windows.Forms.Padding(4);
+            this.disableUpdatesCheck.Name = "disableUpdatesCheck";
+            this.disableUpdatesCheck.Size = new System.Drawing.Size(189, 20);
+            this.disableUpdatesCheck.TabIndex = 2;
+            this.disableUpdatesCheck.Text = "Disable automatic updates";
+            this.disableUpdatesCheck.UseVisualStyleBackColor = true;
+            this.disableUpdatesCheck.CheckedChanged += new System.EventHandler(this.OnSettingChanged);
+            // 
+            // disableRenamingCheck
+            // 
+            this.disableRenamingCheck.AutoSize = true;
+            this.disableRenamingCheck.Location = new System.Drawing.Point(14, 90);
+            this.disableRenamingCheck.Margin = new System.Windows.Forms.Padding(4);
+            this.disableRenamingCheck.Name = "disableRenamingCheck";
+            this.disableRenamingCheck.Size = new System.Drawing.Size(204, 20);
+            this.disableRenamingCheck.TabIndex = 3;
+            this.disableRenamingCheck.Text = "Disable executable renaming";
+            this.disableRenamingCheck.UseVisualStyleBackColor = true;
+            this.disableRenamingCheck.CheckedChanged += new System.EventHandler(this.OnSettingChanged);
+            // 
+            // settingsLoggingGroup
+            // 
+            this.settingsLoggingGroup.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.settingsLoggingGroup.Controls.Add(this.enableConsoleCheck);
+            this.settingsLoggingGroup.Controls.Add(this.logToFileCheck);
+            this.settingsLoggingGroup.Location = new System.Drawing.Point(8, 144);
+            this.settingsLoggingGroup.Margin = new System.Windows.Forms.Padding(4);
+            this.settingsLoggingGroup.Name = "settingsLoggingGroup";
+            this.settingsLoggingGroup.Padding = new System.Windows.Forms.Padding(4);
+            this.settingsLoggingGroup.Size = new System.Drawing.Size(767, 96);
+            this.settingsLoggingGroup.TabIndex = 2;
+            this.settingsLoggingGroup.TabStop = false;
+            this.settingsLoggingGroup.Text = "Debugging";
+            // 
+            // enableConsoleCheck
+            // 
+            this.enableConsoleCheck.AutoSize = true;
+            this.enableConsoleCheck.Location = new System.Drawing.Point(14, 26);
+            this.enableConsoleCheck.Margin = new System.Windows.Forms.Padding(4);
+            this.enableConsoleCheck.Name = "enableConsoleCheck";
+            this.enableConsoleCheck.Size = new System.Drawing.Size(165, 20);
+            this.enableConsoleCheck.TabIndex = 0;
+            this.enableConsoleCheck.Text = "Enable debug console";
+            this.enableConsoleCheck.UseVisualStyleBackColor = true;
+            this.enableConsoleCheck.CheckedChanged += new System.EventHandler(this.OnSettingChanged);
+            // 
+            // logToFileCheck
+            // 
+            this.logToFileCheck.AutoSize = true;
+            this.logToFileCheck.Location = new System.Drawing.Point(14, 56);
+            this.logToFileCheck.Margin = new System.Windows.Forms.Padding(4);
+            this.logToFileCheck.Name = "logToFileCheck";
+            this.logToFileCheck.Size = new System.Drawing.Size(86, 20);
+            this.logToFileCheck.TabIndex = 1;
+            this.logToFileCheck.Text = "Log to file";
+            this.logToFileCheck.UseVisualStyleBackColor = true;
+            this.logToFileCheck.CheckedChanged += new System.EventHandler(this.OnSettingChanged);
+            // 
+            // settingsToolTip
+            // 
+            this.settingsToolTip.AutoPopDelay = 10000;
+            this.settingsToolTip.InitialDelay = 400;
+            this.settingsToolTip.ReshowDelay = 100;
+            // 
             // Launcher
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -512,6 +660,12 @@ namespace TitanicHook.GUI
             this.tabChangelog.ResumeLayout(false);
             this.tabExtra.ResumeLayout(false);
             this.tabExtra.PerformLayout();
+            this.tabSettings.ResumeLayout(false);
+            this.settingsPanel.ResumeLayout(false);
+            this.settingsGeneralGroup.ResumeLayout(false);
+            this.settingsGeneralGroup.PerformLayout();
+            this.settingsLoggingGroup.ResumeLayout(false);
+            this.settingsLoggingGroup.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -533,6 +687,17 @@ namespace TitanicHook.GUI
         private System.Windows.Forms.TabPage tabSelect;
         private System.Windows.Forms.TabPage tabChangelog;
         private System.Windows.Forms.TabPage tabExtra;
+        private System.Windows.Forms.TabPage tabSettings;
+        private System.Windows.Forms.Panel settingsPanel;
+        private System.Windows.Forms.GroupBox settingsGeneralGroup;
+        private System.Windows.Forms.Label serverNameLabel;
+        private System.Windows.Forms.TextBox serverNameInput;
+        private System.Windows.Forms.CheckBox disableUpdatesCheck;
+        private System.Windows.Forms.CheckBox disableRenamingCheck;
+        private System.Windows.Forms.GroupBox settingsLoggingGroup;
+        private System.Windows.Forms.CheckBox enableConsoleCheck;
+        private System.Windows.Forms.CheckBox logToFileCheck;
+        private System.Windows.Forms.ToolTip settingsToolTip;
         private System.Windows.Forms.SplitContainer releaseSplit;
         private System.Windows.Forms.TreeView releases;
         private System.Windows.Forms.Panel details;
