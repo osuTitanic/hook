@@ -75,17 +75,17 @@ public static class EntryPoint
                 Config.HookTcpConnections = false;
         }
 
-        if (VersionProvider == null)
-            InitializeVersionProvider(Config);
-        
-        Logging.Info($"osu! version from {VersionProvider.GetProviderName()} provider: {VersionProvider.GetVersion()}");
-        int versionNumber = VersionProvider.GetVersionNumber();
-
 #if NET40
         // NOTE: This HAS TO BE THE FIRST PATCH THAT WE APPLY BEFORE MAKING OSU LOOKUPS!
         // TODO: Add an Eazfuscator check.
         PatchManager.Apply(new FixEazStringDec());
 #endif
+
+        if (VersionProvider == null)
+            InitializeVersionProvider(Config);
+
+        Logging.Info($"osu! version from {VersionProvider.GetProviderName()} provider: {VersionProvider.GetVersion()}");
+        int versionNumber = VersionProvider.GetVersionNumber();
 
         PatchManager.Apply(new WinformSetTitleHook());
 
