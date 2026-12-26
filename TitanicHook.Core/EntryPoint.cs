@@ -110,6 +110,7 @@ public static class EntryPoint
     private static void InitializeHooks()
     {
         int versionNumber = VersionProvider.GetVersionNumber();
+        bool patchLinkFormatter = versionNumber >= 659 && versionNumber <= 20121211;
 
         // TODO: Patch instances are always created even when they are not going to be applied.
         // The performance penalty is neglible though
@@ -122,19 +123,14 @@ public static class EntryPoint
         PatchManager.Apply(new StartProcessHook());
         PatchManager.Apply(new BeatmapSubmissionLinksPatch());
         PatchManager.Apply(new DisableRegistryPatch());
-
-#if NET40
-        bool patchLinkFormatter = versionNumber >= 659 && versionNumber <= 20121211;
-        PatchManager.Apply(new FixLinkFormatterCrash(), patchLinkFormatter);
-        PatchManager.Apply(new AllowNegativeIndexOfStarts(), patchLinkFormatter);
-#endif
-
         PatchManager.Apply(new AddHeaderFieldHook(), Config.HookNetLibHeaders);
         PatchManager.Apply(new NetLibEncodingHook(), Config.HookNetLibEncoding);
         PatchManager.Apply(new AskPeppyFix(), Config.RemovePeppyDmCheck);
         PatchManager.Apply(new RemoveBssSizeCheck(), versionNumber > 904);
 
 #if NET40
+        PatchManager.Apply(new FixLinkFormatterCrash(), patchLinkFormatter);
+        PatchManager.Apply(new AllowNegativeIndexOfStarts(), patchLinkFormatter);
         PatchManager.Apply(new HostHeaderHook());
         PatchManager.Apply(new CreateRequestHook());
         PatchManager.Apply(new CheckCertificateHook(), Config.HookCheckCertificate);
