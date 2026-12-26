@@ -29,7 +29,7 @@ public class OsuStartHook : TitanicPatch
     {
         // Load TitanicHook
         Logging.HookTrigger(HookName);
-        EntryPoint.InitializeHooks(OsuLoader.Config, OsuLoader.OsuPath, OsuLoader.AutoUpdated);
+        EntryPoint.Initialize(OsuLoader.Config, OsuLoader.OsuPath, OsuLoader.AutoUpdated);
     }
     
     #endregion

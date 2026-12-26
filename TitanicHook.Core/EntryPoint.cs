@@ -24,14 +24,14 @@ public static class EntryPoint
     public static int InjectedTarget(string args)
     {
         WinApi.InitializeConsole();
-        InitializeHooks();
+        Initialize();
         return 0;
     }
     
     /// <summary>
-    /// Start hooks
+    /// Initializes the application
     /// </summary>
-    public static void InitializeHooks(Configuration? config = null, string osuPath = "", bool autoUpdated = false)
+    public static void Initialize(Configuration? config = null, string osuPath = "", bool autoUpdated = false)
     {
         AppDomain.CurrentDomain.UnhandledException += (sender, e) =>
         {
@@ -40,10 +40,42 @@ public static class EntryPoint
 
         if (config != null)
             Config = config;
+
+        InitializeLogging();
+        ValidateChecksum(osuPath);
         
+        // TODO: throw this out because I don't think it's required anymore
+        if (Config.FirstRun && osuPath != "")
+        {
+            // Determine is TCP hook required
+            int year = AssemblyUtils.DetectOsuYear(osuPath);
+            if (year >= 2014)
+                Config.HookTcpConnections = false;
+        }
+
+#if NET40
+        // NOTE: This HAS TO BE THE FIRST PATCH THAT WE APPLY BEFORE MAKING OSU LOOKUPS!
+        // TODO: Add an Eazfuscator check.
+        PatchManager.Apply(new FixEazStringDec());
+#endif
+
+        InitializeVersionProvider();
+        InitializeHooks();
+        InitializePlugins();
+        FinalizeInitialization(autoUpdated);
+    }
+
+    private static void InitializeLogging()
+    {
         if (Config.EnableConsole)
             WinApi.InitializeConsole();
 
+        Logging.UseConsoleLogging = Config.EnableConsole;
+        Logging.UseFileLogging = Config.LogToFile;
+    }
+
+    private static void ValidateChecksum(string osuPath)
+    {
         // Try to get osu! path with reflection if it wasn't passed in as arg to this func
         if (osuPath == "")
             osuPath = AssemblyUtils.OsuAssembly.Location;
@@ -63,35 +95,27 @@ public static class EntryPoint
             }
 #endif
         }
-        
-        Logging.UseConsoleLogging = Config.EnableConsole;
-        Logging.UseFileLogging = Config.LogToFile;
-        
-        if (Config.FirstRun && osuPath != "")
-        {
-            // Determine is TCP hook required
-            int year = AssemblyUtils.DetectOsuYear(osuPath);
-            if (year >= 2014)
-                Config.HookTcpConnections = false;
-        }
+    }
 
-#if NET40
-        // NOTE: This HAS TO BE THE FIRST PATCH THAT WE APPLY BEFORE MAKING OSU LOOKUPS!
-        // TODO: Add an Eazfuscator check.
-        PatchManager.Apply(new FixEazStringDec());
-#endif
-
+    private static void InitializeVersionProvider()
+    {
+        // Usually the loader would initialize the version provider, but in case
+        // we're loaded through the injector, we need to initialize here
         if (VersionProvider == null)
-            InitializeVersionProvider(Config);
+            VersionProvider = CreateVersionProvider(Config) ?? throw new Exception(""); // should probably make CreateVersionProvider throw an exception in the first place rather than doing this
 
         Logging.Info($"osu! version from {VersionProvider.GetProviderName()} provider: {VersionProvider.GetVersion()}");
+    }
+
+    private static void InitializeHooks()
+    {
         int versionNumber = VersionProvider.GetVersionNumber();
 
         PatchManager.Apply(new WinformSetTitleHook());
 
         // Pre-b615 builds are not doing links in /np, and it caused crashes in some versions
         if (versionNumber > 615) PatchManager.Apply(new NowPlayingCommandHook());
-        
+
         if (Config.RemoveScoreFetchingDelay) PatchManager.Apply(new RemoveScoreDelayHook());
         if (Config.HookTcpConnections) PatchManager.Apply(new TcpClientHook());
         PatchManager.Apply(new DnsHostByNameHook());
@@ -109,17 +133,20 @@ public static class EntryPoint
 
         if (Config.HookNetLibHeaders) PatchManager.Apply(new AddHeaderFieldHook());
         if (Config.HookNetLibEncoding) PatchManager.Apply(new NetLibEncodingHook());
-        
+
         if (Config.RemovePeppyDmCheck) PatchManager.Apply(new AskPeppyFix());
 
         if (versionNumber > 904) PatchManager.Apply(new RemoveBssSizeCheck());
-        
+
 #if NET40
         PatchManager.Apply(new HostHeaderHook());
         PatchManager.Apply(new CreateRequestHook());
         if (Config.HookCheckCertificate) PatchManager.Apply(new CheckCertificateHook());
 #endif
-        
+    }
+
+    private static void InitializePlugins()
+    {
 #if PLUGIN_SUPPORT
         PluginLoader.LoadPlugins();
         if (PluginLoader.Plugins.Count > 0)
@@ -127,7 +154,10 @@ public static class EntryPoint
             Notifications.ShowMessage($"Loaded {PluginLoader.Plugins.Count} plugins");
         }
 #endif
-        
+    }
+
+    private static void FinalizeInitialization(bool autoUpdated)
+    {
         Logging.Info("All hooked");
         Config.FirstRun = false;
         Config.SaveConfiguration(Config.Filename);
@@ -141,24 +171,24 @@ public static class EntryPoint
         Notifications.ShowMessage(notifMessage);
     }
 
-    public static void InitializeVersionProvider(Configuration config)
+    public static OsuVersionProvider? CreateVersionProvider(Configuration config)
     {
         bool haveVersionFromConfig = config.ReleaseVersion > 0;
         if (haveVersionFromConfig)
         {
             // Launcher is able to get the version directly from titanic, so there's no need to infer it
-            VersionProvider = new StaticVersionProvider(config.ReleaseVersion);
+            return new StaticVersionProvider(config.ReleaseVersion);
         }
         else
         {
             try
             {
-                VersionProvider = OsuVersionProvider.GetDefaultVersionProvider();
+                return OsuVersionProvider.GetDefaultVersionProvider();
             }
             catch (Exception e)
             {
                 Logging.LogAndShowError("Unable to detect the osu! version! Can't continue");
-                return;
+                return null;
             }
         }
     }

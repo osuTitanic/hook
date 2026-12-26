@@ -105,7 +105,7 @@ public static class OsuLoader
         List<string> FakeArgs = new();
         FakeArgs.Add(OsuPath);
 
-        EntryPoint.InitializeVersionProvider(Config);
+        EntryPoint.VersionProvider = EntryPoint.CreateVersionProvider(Config); // TODO: unfuck in case of null
         if (EntryPoint.VersionProvider.GetVersionNumber() >= 20140811)
             FakeArgs.Add("-go"); // -go arg will bypass the updater in older builds. Always adding it won't work, osu! will show unknown file message
 
