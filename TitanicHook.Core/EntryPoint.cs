@@ -111,37 +111,33 @@ public static class EntryPoint
     {
         int versionNumber = VersionProvider.GetVersionNumber();
 
+        // TODO: Patch instances are always created even when they are not going to be applied.
+        // The performance penalty is neglible though
+
         PatchManager.Apply(new WinformSetTitleHook());
-
-        // Pre-b615 builds are not doing links in /np, and it caused crashes in some versions
-        if (versionNumber > 615) PatchManager.Apply(new NowPlayingCommandHook());
-
-        if (Config.RemoveScoreFetchingDelay) PatchManager.Apply(new RemoveScoreDelayHook());
-        if (Config.HookTcpConnections) PatchManager.Apply(new TcpClientHook());
+        PatchManager.Apply(new NowPlayingCommandHook(), versionNumber > 615); // Pre-b615 builds are not doing links in /np, and it caused crashes in some versions
+        PatchManager.Apply(new RemoveScoreDelayHook(), Config.RemoveScoreFetchingDelay);
+        PatchManager.Apply(new TcpClientHook(), Config.HookTcpConnections);
         PatchManager.Apply(new DnsHostByNameHook());
         PatchManager.Apply(new StartProcessHook());
         PatchManager.Apply(new BeatmapSubmissionLinksPatch());
         PatchManager.Apply(new DisableRegistryPatch());
 
 #if NET40
-        if (versionNumber >= 659 && versionNumber <= 20121211)
-        {
-            PatchManager.Apply(new FixLinkFormatterCrash());
-            PatchManager.Apply(new AllowNegativeIndexOfStarts());
-        }
+        bool patchLinkFormatter = versionNumber >= 659 && versionNumber <= 20121211;
+        PatchManager.Apply(new FixLinkFormatterCrash(), patchLinkFormatter);
+        PatchManager.Apply(new AllowNegativeIndexOfStarts(), patchLinkFormatter);
 #endif
 
-        if (Config.HookNetLibHeaders) PatchManager.Apply(new AddHeaderFieldHook());
-        if (Config.HookNetLibEncoding) PatchManager.Apply(new NetLibEncodingHook());
-
-        if (Config.RemovePeppyDmCheck) PatchManager.Apply(new AskPeppyFix());
-
-        if (versionNumber > 904) PatchManager.Apply(new RemoveBssSizeCheck());
+        PatchManager.Apply(new AddHeaderFieldHook(), Config.HookNetLibHeaders);
+        PatchManager.Apply(new NetLibEncodingHook(), Config.HookNetLibEncoding);
+        PatchManager.Apply(new AskPeppyFix(), Config.RemovePeppyDmCheck);
+        PatchManager.Apply(new RemoveBssSizeCheck(), versionNumber > 904);
 
 #if NET40
         PatchManager.Apply(new HostHeaderHook());
         PatchManager.Apply(new CreateRequestHook());
-        if (Config.HookCheckCertificate) PatchManager.Apply(new CheckCertificateHook());
+        PatchManager.Apply(new CheckCertificateHook(), Config.HookCheckCertificate);
 #endif
     }
 
