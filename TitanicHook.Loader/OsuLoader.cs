@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -113,8 +114,7 @@ public static class OsuLoader
         Logging.Info("Loading early hooks");
         PatchManager.Apply(new EntryPointHook(loaded));
         PatchManager.Apply(new ExecutablePathHook(OsuPath));
-        // TODO: find out if it's necessary to force the hook to point at loader's icon
-        //ExtractIconHook.Initialize(AppDomain.CurrentDomain.FriendlyName);
+        PatchManager.Apply(new ExtractIconHook(Process.GetCurrentProcess().ProcessName + ".exe"));
         PatchManager.Apply(new GetArgsHook(FakeArgs.ToArray()));
 
         // Hook osu!.exe's entrypoint to execute other hooks there

@@ -11,12 +11,12 @@ using TitanicHook.Core.Helpers;
 namespace TitanicHook.Core.Hooks.Loading;
 
 /// <summary>
-/// Hook for ExtractAssociatedIcon so that osu! will have correct icon.
+/// Hook for ExtractAssociatedIcon so osu! can grab the Hook's icon when being renamed to a .dll
 /// Only to be used in TitanicHook.Loader
 /// </summary>
 public class ExtractIconHook : TitanicPatch
 {
-    private static string? _hookLoaderName;
+    private static string _hookLoaderName = null!;
     public const string HookName = "sh.Titanic.Hook.ExtractIcon";
 
     public ExtractIconHook(string? hookLoaderName) : base(HookName)
@@ -46,7 +46,7 @@ public class ExtractIconHook : TitanicPatch
     private static void ExtractAssociatedIconPrefix(ref string __0)
     {
         Logging.HookTrigger(HookName);
-        __0 = __0.Replace(_hookLoaderName, "osu!.exe"); // Change the target icon path
+        __0 = _hookLoaderName; // Change the target icon path
     }
     
     #endregion
