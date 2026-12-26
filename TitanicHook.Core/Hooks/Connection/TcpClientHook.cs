@@ -28,21 +28,19 @@ public class TcpClientHook : TitanicPatch
         }
         Logging.HookStep(HookName, "Bancho service IP: " + _newIp);
         
-        TargetMethods = GetTargetMethods();
+        TargetMethods = GetTargetMethods().ToArray();
         Prefixes = [AccessTools.Method(typeof(TcpClientHook), nameof(TcpConnectPrefix))];
     }
 
-    private static List<MethodInfo> GetTargetMethods()
+    private static IEnumerable<MethodBase?> GetTargetMethods()
     {
-        List<MethodInfo> methods = [];
-        
         // Look for BeginConnect(string, int, AsyncCallback, object) overload
         MethodInfo? beginConnect = typeof(TcpClient)
             .GetMethods(BindingFlags.Instance | BindingFlags.Public)
             .FirstOrDefault(m => m.Name == "BeginConnect" &&
                                  m.GetParameters().Length == 4 &&
                                  m.GetParameters()[0].ParameterType.FullName == "System.String");
-        methods.Add(beginConnect);
+        yield return beginConnect;
         
         // Look for Connect(string, int) overload
         MethodInfo? connect = typeof(TcpClient)
@@ -50,9 +48,7 @@ public class TcpClientHook : TitanicPatch
             .FirstOrDefault(m => m.Name == "Connect" &&
                                  m.GetParameters().Length == 2 &&
                                  m.GetParameters()[0].ParameterType.FullName == "System.String");
-        methods.Add(connect);
-        
-        return methods;
+        yield return connect;
     }
 
     #region Hook

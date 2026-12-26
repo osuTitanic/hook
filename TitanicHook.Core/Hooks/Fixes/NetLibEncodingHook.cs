@@ -28,7 +28,7 @@ public class NetLibEncodingHook : TitanicPatch
             return;
         }
         
-        TargetConstructors = [GetTargetMethod()];
+        TargetMethods = [GetTargetMethod()];
         Postfixes = [AccessTools.Method(typeof(NetLibEncodingHook), nameof(StringStreamCtorPostfix))];
     }
 
