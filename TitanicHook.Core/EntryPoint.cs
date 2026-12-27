@@ -113,6 +113,7 @@ public static class EntryPoint
         if (Config.RemovePeppyDmCheck) PatchManager.Apply(new AskPeppyFix());
 
         if (versionNumber > 904) PatchManager.Apply(new RemoveBssSizeCheck());
+        if (versionNumber >= 20141003) PatchManager.Apply(new DisableDllCleanup());
         
 #if NET40
         PatchManager.Apply(new HostHeaderHook());
