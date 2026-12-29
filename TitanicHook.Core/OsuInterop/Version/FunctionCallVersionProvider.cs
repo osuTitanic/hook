@@ -112,12 +112,14 @@ public class FunctionCallVersionProvider : OsuVersionProvider
         .SelectMany(t => t.GetMethods(BindingFlags.NonPublic | BindingFlags.Static))
         .FirstOrDefault(m => m.GetParameters().Length == 0 &&
                              m.ReturnType.FullName == "System.String" &&
-                             SigScanning.CompareMultipleSigs(m, [
+                             (SigScanning.CompareMultipleSigs(m, [
                                  _getVersionSignature,
                                  _getVersionSignatureObf,
                                  _getVersionSignatureOld,
                                  _getVersionSignatureOldOld,
                                  _getVersionSignatureOldOldObf
-                             ])
+                             ]) || (
+                            SigScanning.GetStrings(m).Any(s => s == "b") /* POOP! */ /*&&
+                            SigScanning.GetOpcodes(m).Where(o => o == OpCodes.Ldstr).Count() == 1 /* SmartAssembly sucks fat cock */))
         );
 }
