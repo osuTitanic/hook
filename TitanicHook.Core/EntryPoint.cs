@@ -115,6 +115,7 @@ public static class EntryPoint
         if (versionNumber > 904) PatchManager.Apply(new RemoveBssSizeCheck());
         if (versionNumber >= 20141003) PatchManager.Apply(new DisableDllCleanup());
         if (versionNumber < 422) PatchManager.Apply(new DisableResponseCompression());
+        if (versionNumber >= 20140819 && versionNumber <= 20141012) PatchManager.Apply(new RemoveAssemblyResolveHandler());
         
 #if NET40
         PatchManager.Apply(new HostHeaderHook());

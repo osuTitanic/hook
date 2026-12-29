@@ -12,7 +12,6 @@ using TitanicHook.Core;
 using TitanicHook.Core.Framework;
 using TitanicHook.Core.Helpers;
 using TitanicHook.Core.Hooks.Loading;
-using TitanicHook.Core.OsuInterop;
 
 namespace TitanicHook.Loader;
 
