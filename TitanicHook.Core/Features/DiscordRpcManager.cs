@@ -45,9 +45,14 @@ public class DiscordRpcManager : IDisposable
         string state = "";
         string details = "";
         Mods currentMods = Mods.None;
-        bool beatmapStuff = false;
 
-        if (gameState.CanProvidePlayMode)
+        SongData songData;
+        if (gameState.CanProvideSong)
+            songData = gameState.Song;
+        else
+            songData = new SongData();
+
+        if (gameState.CanProvidePlayMode && songData.IsPlaying)
         {
             switch (gameState.PlayMode)
             {
@@ -68,21 +73,22 @@ public class DiscordRpcManager : IDisposable
                     state = "";
                     break;
             }
-        }
 
-        if (gameState.CanProvideMods)
-            currentMods = gameState.Mods;
-
-        beatmapStuff = true;        
+            if (gameState.CanProvideMods)
+                currentMods = gameState.Mods;
+        }      
 
         // Set the beatmap name
+        if (songData.IsPlaying)
         {
-            SongData songData = gameState.Song;
            details = $"{songData.Artist} - {songData.Title} [{songData.Difficulty}]";
 
             // Set mods
             if (currentMods != Mods.None)
                 details += $" +{ModsHelper.ConvertMods(currentMods)}";
+        } else
+        {
+            details = "Idle";
         }
 
         details = ClampUtf8String(details, 128);

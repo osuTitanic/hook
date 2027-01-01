@@ -6,4 +6,5 @@ public struct SongData(string action, string title, string artist, string diffic
     public string Title { get; } = title;
     public string Artist { get; } = artist;
     public string Difficulty { get; } = difficulty;
+    public bool IsPlaying { get; } = difficulty != ""; // Bug abuse here. osu! seems to set difficulty to a blank string if the user is not in play mode
 }
