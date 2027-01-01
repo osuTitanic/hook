@@ -52,43 +52,63 @@ public class DiscordRpcManager : IDisposable
         else
             songData = new SongData();
 
-        if (gameState.CanProvidePlayMode && songData.IsPlaying)
+        if (gameState.CanProvidePlayMode)
         {
-            switch (gameState.PlayMode)
-            {
-                case PlayModes.Osu:
-                    state = "Clicking circles";
-                    break;
-                case PlayModes.Taiko:
-                    state = "Bashing drums";
-                    break;
-                case PlayModes.CatchTheBeat:
-                    state = "Catching fruit";
-                    break;
-                case PlayModes.OsuMania:
-                    state = "Smashing keys";
-                    break;
-                default:
-                    // What the hell?
-                    state = "";
-                    break;
-            }
-
             if (gameState.CanProvideMods)
                 currentMods = gameState.Mods;
+
+            switch (songData.ActionType)
+            {
+                case "playing":
+                    switch (gameState.PlayMode)
+                    {
+                        case PlayModes.Osu:
+                            state = "Clicking circles";
+                            break;
+                        case PlayModes.Taiko:
+                            state = "Bashing drums";
+                            break;
+                        case PlayModes.CatchTheBeat:
+                            state = "Catching fruit";
+                            break;
+                        case PlayModes.OsuMania:
+                            state = "Smashing keys";
+                            break;
+                        default:
+                            // What the hell?
+                            state = "";
+                            break;
+                    }
+                    break;
+                case "editing":
+                    state = "Editing a beatmap";
+                    break;
+                case "watching":
+                    if ((currentMods & Mods.Autoplay) == Mods.Autoplay)
+                        state = "Watching an autoplay";
+                    else
+                        state = "Watching a play";
+                    break;
+                case "listening to":
+                    state = "";
+                    details = "Idle";
+                    break;
+            }
         }      
 
         // Set the beatmap name
-        if (songData.IsPlaying)
+        if (songData.IsNotIdling)
         {
-           details = $"{songData.Artist} - {songData.Title} [{songData.Difficulty}]";
+            details = $"{songData.Artist} - {songData.Title}";
+            if (songData.Difficulty != "")
+                details += $" [{songData.Difficulty}]";
 
             // Set mods
-            if (currentMods != Mods.None)
+            if (songData.ActionType is "playing" /*or "watching"*/ && currentMods != Mods.None) // Mods show player-set mods when watching a replay
+            {
+                //currentMods &= ~Mods.Autoplay;
                 details += $" +{ModsHelper.ConvertMods(currentMods)}";
-        } else
-        {
-            details = "Idle";
+            }
         }
 
         details = ClampUtf8String(details, 128);
