@@ -2,6 +2,9 @@
 // SPDX-FileCopyrightText: 2025 Oreeeee
 
 using System;
+#if NET40
+using TitanicHook.Core.Features;
+#endif
 using TitanicHook.Core.Framework;
 using TitanicHook.Core.Helpers;
 using TitanicHook.Core.Hooks.Connection;
@@ -145,8 +148,11 @@ public static class EntryPoint
             notifMessage += "\nUpdated successfully!";
         Notifications.ShowMessage(notifMessage);
 
-        _state = new GameState();
-        _state.OnGameStateUpdate += HandleGameStateUpdate;
+        //_state = new GameState();
+        //_state.OnGameStateUpdate += HandleGameStateUpdate;
+#if NET40
+        DiscordRpcManager _discordRpcManager = new DiscordRpcManager();
+#endif
     }
 
     public static void InitializeVersionProvider(Configuration config)

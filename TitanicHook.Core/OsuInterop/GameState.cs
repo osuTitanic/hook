@@ -43,7 +43,7 @@ public class GameState : IDisposable
         }
     }
 
-    public int PlayMode
+    public PlayModes PlayMode
     {
         get
         {
@@ -54,7 +54,7 @@ public class GameState : IDisposable
         }
     }
 
-    public uint Mods
+    public Mods Mods
     {
         get
         {

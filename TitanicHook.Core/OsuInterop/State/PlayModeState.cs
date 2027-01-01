@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using TitanicHook.Core.Helpers;
+using TitanicHook.Core.OsuInterop.Types;
 
 namespace TitanicHook.Core.OsuInterop.State;
 
@@ -22,12 +23,12 @@ public class PlayModeState
 
     public bool HasReference => modeGetterReference != null;
 
-    public int GetPlayMode()
+    public PlayModes GetPlayMode()
     {
         if (!HasReference) throw new InvalidOperationException();
 
         object modeRaw = modeGetterReference.Invoke(null, null);
-        return Convert.ToInt32(modeRaw);
+        return (PlayModes)Convert.ToInt32(modeRaw);
     }
 
     private MethodInfo? modeGetterReference;

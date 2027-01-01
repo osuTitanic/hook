@@ -26,7 +26,7 @@ public class ModState
             modsDeobfuscator = new Obfuscated<uint>(modStateReference);
     }
 
-    public uint GetMods()
+    public Mods GetMods()
     {
         if (!HasReference) throw new InvalidOperationException();
 
@@ -34,10 +34,10 @@ public class ModState
         {
             // Simple here
             object modsRaw = modStateReference.GetValue(null);
-            return Convert.ToUInt32(modsRaw);
+            return (Mods)Convert.ToUInt32(modsRaw);
         }
 
-        return modsDeobfuscator.GetValue();
+        return (Mods)modsDeobfuscator.GetValue();
     }
 
     public bool HasReference => modStateReference != null;
