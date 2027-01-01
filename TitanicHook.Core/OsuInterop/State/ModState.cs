@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Harmony;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -22,8 +23,14 @@ public class ModState
             .FirstOrDefault();
 
         modStateIsObfuscated = modStateReference.FieldType.IsGenericType;
-        if (modStateIsObfuscated && modStateReference != null)
-            modsDeobfuscator = new Obfuscated<uint>(modStateReference);
+        if (modStateReference != null)
+        {
+            if (modStateIsObfuscated)
+                modsDeobfuscator = new Obfuscated<uint>(modStateReference);
+            else
+                modsGetter = FastAccess.CreateGetterHandler(modStateReference);
+        }
+            
     }
 
     public Mods GetMods()
@@ -33,8 +40,7 @@ public class ModState
         if (!modStateIsObfuscated)
         {
             // Simple here
-            object modsRaw = modStateReference.GetValue(null);
-            return (Mods)Convert.ToUInt32(modsRaw);
+            return (Mods)modsGetter(null);
         }
 
         return (Mods)modsDeobfuscator.GetValue();
@@ -42,6 +48,7 @@ public class ModState
 
     public bool HasReference => modStateReference != null;
 
+    private GetterHandler modsGetter;
     private Obfuscated<uint> modsDeobfuscator;
     private bool modStateIsObfuscated = false;
     private FieldInfo? modStateReference;

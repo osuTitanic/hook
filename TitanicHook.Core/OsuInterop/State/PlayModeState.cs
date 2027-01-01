@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Harmony;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -19,6 +20,9 @@ public class PlayModeState
         .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.NonPublic))
         .Where(m => m.GetParameters().Length == 0 && m.ReturnType.FullName == "osu_common.PlayModes")
         .FirstOrDefault();
+
+        if (modeGetterReference != null)
+            modeGetterFunction = MethodInvoker.GetHandler(modeGetterReference);
     }
 
     public bool HasReference => modeGetterReference != null;
@@ -27,9 +31,9 @@ public class PlayModeState
     {
         if (!HasReference) throw new InvalidOperationException();
 
-        object modeRaw = modeGetterReference.Invoke(null, null);
-        return (PlayModes)Convert.ToInt32(modeRaw);
+        return (PlayModes)modeGetterFunction(null, []);
     }
 
+    private FastInvokeHandler modeGetterFunction;
     private MethodInfo? modeGetterReference;
 }
