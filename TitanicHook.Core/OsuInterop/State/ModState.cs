@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using TitanicHook.Core.Helpers;
+using TitanicHook.Core.OsuInterop.Types;
+
+namespace TitanicHook.Core.OsuInterop.State;
+
+public class ModState
+{
+    public ModState() {
+        modStateReference = AssemblyUtils.OsuTypes
+            .Where(t => t.IsClass && t.IsNotPublic && t.IsSealed && t.IsAbstract &&
+            t.GetMethods(BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            .Where(m => m.GetParameters().Length > 0 && m.GetParameters()[0].ParameterType.FullName == "osu_common.Mods")
+            .Count() > 2)
+            .SelectMany(t => t.GetFields(BindingFlags.Static | BindingFlags.NonPublic))
+            .Where(f => f.FieldType.FullName == "osu_common.Mods" || 
+            (f.FieldType.IsGenericType && f.FieldType.GetGenericArguments()[0].FullName == "osu_common.Mods"))
+            .FirstOrDefault();
+
+        modStateIsObfuscated = modStateReference.FieldType.IsGenericType;
+        if (modStateIsObfuscated && modStateReference != null)
+            modsDeobfuscator = new Obfuscated<uint>(modStateReference);
+    }
+
+    public uint GetMods()
+    {
+        if (!HasReference) throw new InvalidOperationException();
+
+        if (!modStateIsObfuscated)
+        {
+            // Simple here
+            object modsRaw = modStateReference.GetValue(null);
+            return Convert.ToUInt32(modsRaw);
+        }
+
+        return modsDeobfuscator.GetValue();
+    }
+
+    public bool HasReference => modStateReference != null;
+
+    private Obfuscated<uint> modsDeobfuscator;
+    private bool modStateIsObfuscated = false;
+    private FieldInfo? modStateReference;
+}

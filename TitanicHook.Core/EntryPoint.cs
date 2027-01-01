@@ -181,6 +181,9 @@ public static class EntryPoint
             SongData song = state.Song;
             Notifications.ShowMessage($"{song.ActionType} {song.Artist} - {song.Title} [{song.Difficulty}]");
         }
+
+        if (state.CanProvideMods)
+            Notifications.ShowMessage($"Current mods: {state.Mods}");
     }
 
     private static GameState _state;

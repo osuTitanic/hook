@@ -20,6 +20,7 @@ public class GameState : IDisposable
     public GameState()
     {
         _playModeState = new PlayModeState();
+        _modState = new ModState();
 
         if (PatchManager.IsPatchApplied(typeof(SongStatusUpdateHook)))
         {
@@ -53,8 +54,20 @@ public class GameState : IDisposable
         }
     }
 
+    public uint Mods
+    {
+        get
+        {
+            if (!CanProvideMods)
+                throw new InvalidOperationException();
+
+            return _modState.GetMods();
+        }
+    }
+
     public bool CanProvidePlayMode => _playModeState.HasReference;
     public bool CanProvideSong => _canProvideSong;
+    public bool CanProvideMods => _modState.HasReference;
 
     private void OnSongUpdateHandler(SongData data)
     {
@@ -77,4 +90,5 @@ public class GameState : IDisposable
     private SongData _songData;
     private bool _canProvideSong;
     private PlayModeState _playModeState;
+    private ModState _modState;
 }
