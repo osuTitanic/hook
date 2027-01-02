@@ -1,13 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net20;net40</TargetFrameworks>
+        <TargetFrameworks>net40;net20</TargetFrameworks>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <LangVersion>14</LangVersion>
         <ImplicitUsings>disable</ImplicitUsings>
         <PlatformTarget>x86</PlatformTarget>
         <Prefer32Bit>true</Prefer32Bit>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
@@ -32,6 +33,12 @@
         <ProjectReference Include="../Libraries/Harmony/Harmony/Harmony.csproj" />
         <ProjectReference Include="..\Libraries\ILReader\ILReader.csproj" />
         <ProjectReference Include="..\TitanicHook.PluginBase\TitanicHook.PluginBase.csproj" />
+    </ItemGroup>
+    
+    <ItemGroup Condition="'$(TargetFramework)' == 'net40'">
+      <PackageReference Include="DiscordRichPresence">
+        <Version>1.0.175</Version>
+      </PackageReference>
     </ItemGroup>
 
 </Project>

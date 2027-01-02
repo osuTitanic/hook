@@ -2,6 +2,9 @@
 // SPDX-FileCopyrightText: 2025 Oreeeee
 
 using System;
+#if NET40
+using TitanicHook.Core.Features;
+#endif
 using TitanicHook.Core.Framework;
 using TitanicHook.Core.Helpers;
 using TitanicHook.Core.Hooks.Connection;
@@ -9,6 +12,7 @@ using TitanicHook.Core.Hooks.Fixes;
 using TitanicHook.Core.Hooks.Loading;
 using TitanicHook.Core.Hooks.Misc;
 using TitanicHook.Core.OsuInterop;
+using TitanicHook.Core.OsuInterop.Types;
 using TitanicHook.Core.OsuInterop.Version;
 using TitanicHook.Core.PluginApi;
 
@@ -116,6 +120,7 @@ public static class EntryPoint
         if (versionNumber >= 20141003) PatchManager.Apply(new DisableDllCleanup());
         if (versionNumber < 422) PatchManager.Apply(new DisableResponseCompression());
         if (versionNumber >= 20140819 && versionNumber <= 20141012) PatchManager.Apply(new RemoveAssemblyResolveHandler());
+        PatchManager.Apply(new SongStatusUpdateHook());
         
 #if NET40
         PatchManager.Apply(new HostHeaderHook());
@@ -142,6 +147,12 @@ public static class EntryPoint
         if (autoUpdated)
             notifMessage += "\nUpdated successfully!";
         Notifications.ShowMessage(notifMessage);
+
+        //_state = new GameState();
+        //_state.OnGameStateUpdate += HandleGameStateUpdate;
+#if NET40
+        DiscordRpcManager _discordRpcManager = new DiscordRpcManager();
+#endif
     }
 
     public static void InitializeVersionProvider(Configuration config)
@@ -166,6 +177,22 @@ public static class EntryPoint
         }
     }
 
+    private static void HandleGameStateUpdate(GameState state)
+    {
+        if (state.CanProvidePlayMode)
+            Notifications.ShowMessage($"Current PlayMode: {state.PlayMode}");
+
+        if (state.CanProvidePlayMode)
+        {
+            SongData song = state.Song;
+            Notifications.ShowMessage($"{song.ActionType} {song.Artist} - {song.Title} [{song.Difficulty}]");
+        }
+
+        if (state.CanProvideMods)
+            Notifications.ShowMessage($"Current mods: {state.Mods}");
+    }
+
+    private static GameState _state;
     public static Configuration Config = new ();
     public static OsuVersionProvider VersionProvider = null!;
 }

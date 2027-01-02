@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace TitanicHook.Core.Framework;
 
@@ -20,5 +22,15 @@ public static class PatchManager
         return true;
     }
 
-    public static List<TitanicPatch> AppliedPatches = [];
+    /// <summary>
+    /// Checks if a patch of specific type is applied
+    /// </summary>
+    /// <param name="patchType">Type of the patch</param>
+    /// <returns></returns>
+    public static bool IsPatchApplied(Type patchType)
+    {
+        return AppliedPatches.Any(p => p.GetType() == patchType);
+    }
+
+    private static List<TitanicPatch> AppliedPatches = [];
 }
